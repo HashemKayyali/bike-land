@@ -1,0 +1,247 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en" x-data="{ mobileOpen:false, sent:false }">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bike Land</title>
+    <link rel="icon" href="images/logos/favicon.png" />
+    <!-- Tailwind via CDN (no build needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                DEFAULT: '#06b6d4', /* cyan-ish from your vibe */
+                deep: '#0ea5e9',
+                glow: '#22d3ee'
+              }
+            },
+            boxShadow: {
+              brand: '0 0 40px rgba(34,211,238,.25)'
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-black text-white font-sans antialiased">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-black/70 backdrop-blur border-b border-white/10">
+      <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-2">
+          <span class="h-9 w-9 rounded-full bg-gradient-to-br from-brand to-brand.deep grid place-items-center shadow-brand">
+            🚴‍♂️
+          </span>
+          <span class="text-xl font-bold tracking-tight">Bike Land</span>
+        </a>
+
+        <ul class="hidden md:flex items-center gap-8 text-sm">
+          <li><a href="#products" class="nav-link">Products</a></li>
+          <li><a href="#events" class="nav-link">Events</a></li>
+          <li><a href="#partners" class="nav-link">Partners</a></li>
+          <li><a href="#contact" class="btn-primary px-4 py-2 rounded-lg">Book Now</a></li>
+        </ul>
+
+        <button class="md:hidden p-2 rounded-lg border border-white/15" @click="mobileOpen = !mobileOpen" aria-label="Toggle Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path :class="{'hidden': mobileOpen}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
+            <path :class="{'hidden': !mobileOpen}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div class="md:hidden border-t border-white/10" x-show="mobileOpen" x-transition>
+        <ul class="px-4 py-3 space-y-2">
+          <li><a href="#products" class="mobile-link" @click="mobileOpen=false">Products</a></li>
+          <li><a href="#events" class="mobile-link" @click="mobileOpen=false">Events</a></li>
+          <li><a href="#partners" class="mobile-link" @click="mobileOpen=false">Partners</a></li>
+          <li><a href="#contact" class="btn-primary block text-center px-4 py-2 rounded-lg" @click="mobileOpen=false">Book Now</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.45),transparent_60%)]"></div>
+      <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <h1 class="text-4xl md:text-6xl font-black leading-tight">
+            Ride the Future with <span class="text-brand">Bike Land</span>
+          </h1>
+          <p class="text-white/70 text-lg md:text-xl">
+            Interactive biking experiences, glowing visuals, and adrenaline-packed events. Book your spot and join the ride.
+          </p>
+          <div class="flex gap-3">
+            <a href="#contact" class="btn-primary px-6 py-3 rounded-xl">Book Now</a>
+            <a href="#products" class="btn-ghost px-6 py-3 rounded-xl">Explore Products</a>
+          </div>
+          <div class="flex items-center gap-6 pt-3 text-white/60">
+            <div class="text-sm"><span class="text-brand.glow font-semibold">20+</span> partners</div>
+            <div class="text-sm"><span class="text-brand.glow font-semibold">2+</span> products</div>
+            <div class="text-sm"><span class="text-brand.glow font-semibold">Live</span> events</div>
+          </div>
+        </div>
+        <div class="relative">
+          <img
+            class="hero-img"
+            src="images/banner/banner-img.png"
+            alt="Bike Land Banner" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Products</h2>
+          <p>Beautiful, durable, event-ready rigs.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Product 1 -->
+          <article class="card group">
+            <div class="card-media">
+              <img src="images/products/product1/cover.jpg"
+                   onerror="this.src='images/banner/banner-img.png';"
+                   alt="Product 1" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bike Dash</h3>
+              <p class="card-text">Dual LED columns, ESP32 telemetry, and live distance races with smooth gradients.</p>
+              <div class="card-actions">
+                <a href="#contact" class="btn-primary px-4 py-2 rounded-lg">Book</a>
+                <a href="#" class="btn-ghost px-4 py-2 rounded-lg">Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="card group">
+            <div class="card-media">
+              <img src="images/products/product2/cover.jpg"
+                   onerror="this.src='images/banner/banner-img.png';"
+                   alt="Product 2" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bike Beam</h3>
+              <p class="card-text">Compact speedometer display with animated gauges and event-ready power system.</p>
+              <div class="card-actions">
+                <a href="#contact" class="btn-primary px-4 py-2 rounded-lg">Book</a>
+                <a href="#" class="btn-ghost px-4 py-2 rounded-lg">Details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Events</h2>
+          <p>Pop-up races, campaigns, and on-site activations.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="card">
+            <div class="card-media small"></div>
+            <div class="card-body">
+              <h3 class="card-title">Sprint Challenge</h3>
+              <p class="card-text">Quick 100m dash with live LED progress — ideal for malls and expos.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media small"></div>
+            <div class="card-body">
+              <h3 class="card-title">Endurance Mode</h3>
+              <p class="card-text">Teams compete to hit distance goals — Easy/Normal/Hard.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media small"></div>
+            <div class="card-body">
+              <h3 class="card-title">Brand Activations</h3>
+              <p class="card-text">Custom colors, logos, and prizes for campaign days.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section id="partners" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Partners</h2>
+          <p>20 companies and counting.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 items-center">
+          <!-- 20 placeholders that auto-fallback to banner if logo missing -->
+          <!-- Change `logo.png` inside each folder when available -->
+          <!-- company1..company20 -->
+          <template x-for="i in 20">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 grid place-items-center hover:bg-white/10 transition">
+              <img :src="`images/customers/company${i}/logo.png`"
+                   onerror="this.src='images/banner/banner-img.png';this.classList.add('rounded');"
+                   alt="Partner logo" class="h-10 object-contain" />
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Booking -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact & Booking</h2>
+          <p>Tell us about your event — we’ll reach out fast.</p>
+        </div>
+
+        <form id="bookingForm" class="grid md:grid-cols-2 gap-4" @submit.prevent="sent = submitBooking()">
+          <input class="input" type="text" name="name" placeholder="Full Name" required />
+          <input class="input" type="email" name="email" placeholder="Email" required />
+          <input class="input" type="tel" name="phone" placeholder="Phone (with country code)" required />
+          <select class="input" name="product" required>
+            <option value="" disabled selected>Select Product</option>
+            <option>Bike Dash</option>
+            <option>Bike Beam</option>
+          </select>
+          <textarea class="input md:col-span-2" name="message" rows="4" placeholder="Event details (date, venue, audience)..."></textarea>
+
+          <div class="md:col-span-2 flex flex-wrap gap-3 items-center">
+            <button type="submit" class="btn-primary px-6 py-3 rounded-xl">Send</button>
+            <a id="waLink" href="#" target="_blank" class="btn-ghost px-6 py-3 rounded-xl">WhatsApp</a>
+            <p x-show="sent" x-transition class="text-emerald-400">Thanks! Your request is prepared in your email app.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-8 text-sm text-white/60 flex flex-col md:flex-row gap-3 items-center justify-between">
+        <p>© <span id="year"></span> Bike Land. All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-white">Instagram</a>
+          <a href="#" class="hover:text-white">Facebook</a>
+          <a href="#" class="hover:text-white">TikTok</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

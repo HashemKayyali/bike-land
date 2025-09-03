@@ -1,0 +1,64 @@
+// File: js/app.js
+(function () {
+  // Year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Booking -> prepare mailto + WhatsApp
+  const form = document.getElementById('bookingForm');
+  const waLink = document.getElementById('waLink');
+
+  // TODO: بدّل الإيميل والرقم حسبك
+  const RECEIVER_EMAIL = 'HashemKAYYALI99@Gmail.com';
+  const WHATSAPP_NUMBER = '962786009370'; // بدون + (واتساب)
+
+  window.submitBooking = function submitBooking() {
+    const data = new FormData(form);
+    const name = (data.get('name') || '').trim();
+    const email = (data.get('email') || '').trim();
+    const phone = (data.get('phone') || '').trim();
+    const product = (data.get('product') || '').trim();
+    const message = (data.get('message') || '').trim();
+
+    const subject = encodeURIComponent(`Bike Land Booking - ${product || 'General'}`);
+    const bodyLines = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Product: ${product}`,
+      '',
+      'Message:',
+      message
+    ];
+    const body = encodeURIComponent(bodyLines.join('\n'));
+
+    // Open default email client
+    const mailto = `mailto:${RECEIVER_EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href = mailto;
+
+    // Prepare WhatsApp quick link
+    const waText = encodeURIComponent(
+      `Booking Request:\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nProduct: ${product}\n\n${message}`
+    );
+    waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+    return true;
+  };
+
+  // Simple reveal on scroll (progressive enhancement)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.style.transform = 'translateY(0)';
+        e.target.style.opacity = '1';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.card, .section-head, .hero-img').forEach((el) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'all .6s ease';
+    observer.observe(el);
+  });
+})();
